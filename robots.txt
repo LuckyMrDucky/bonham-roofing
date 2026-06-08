@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /free-estimate?*
+
+Sitemap: https://roofing.bonhamservices.com/sitemap.xml
