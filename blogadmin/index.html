@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonham Roofing Blog Admin</title>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>
+    .admin-wrap{max-width:760px;margin:4rem auto;padding:2rem;background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+    .admin-field{display:block;width:100%;padding:.85rem 1rem;margin:.4rem 0 1rem;border:1px solid #cbd5e1;border-radius:10px}
+    .admin-note{background:#f8fafc;border-left:4px solid #f97316;padding:1rem;border-radius:8px;color:#334155}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <main class="admin-wrap">
+    <h1>Bonham Roofing Blog Admin</h1>
+    <p class="admin-note">Static admin credentials match the other Bonham blog tools. Agent publishing is wired through <code>/home/ubuntu/post-to-blog.js --business brf</code>, which writes durable static blog pages into <code>/var/www/roofing</code>.</p>
+    <form id="login">
+      <label>Username<input class="admin-field" id="user" autocomplete="username" required></label>
+      <label>Password<input class="admin-field" id="pass" type="password" autocomplete="current-password" required></label>
+      <button class="btn-primary" type="submit">Sign in</button>
+      <p id="err" class="label hidden">Invalid credentials.</p>
+    </form>
+    <section id="panel" class="hidden">
+      <h2>Publishing flow</h2>
+      <ol>
+        <li>Generated text/image/video copy should be posted with <code>node /home/ubuntu/post-to-blog.js --business brf --title "..." --body "..." --date YYYY-MM-DD --image-url "..." --video-url "..."</code>.</li>
+        <li>The script creates/updates the public blog index, individual post HTML, and sitemap in the nginx-served roofing root.</li>
+        <li>Verify with <code>curl -sI https://bonhamroofing.com/blog.html</code> and a live post URL.</li>
+      </ol>
+      <p><a href="/blog" class="btn-primary">View public blog</a></p>
+    </section>
+  </main>
+  <script>
+    const USER='bonham', PASS='bonham2024';
+    document.getElementById('login').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const ok=document.getElementById('user').value===USER && document.getElementById('pass').value===PASS;
+      document.getElementById('err').classList.toggle('hidden', ok);
+      document.getElementById('panel').classList.toggle('hidden', !ok);
+      if(ok) e.currentTarget.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
